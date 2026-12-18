@@ -1,11 +1,10 @@
-FROM golang:1.16
+FROM golang:1.27.5-alpine
 
 WORKDIR /usr/src/app
 
 COPY . .
 
 RUN <<EOF
-go mod download
 go build
 go test ./...
 EOF

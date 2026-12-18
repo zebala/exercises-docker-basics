@@ -1,1 +1,22 @@
-# use here COPY 1_12 .
+FROM ubuntu:24.04
+
+RUN <<EOF
+apt-get update
+apt-get install -y curl
+curl -sL https://deb.nodesource.com/setup_16.x | bash
+apt-get install -y nodejs
+EOF
+
+WORKDIR /usr/src/app
+
+COPY 1_12 .
+
+RUN <<EOF
+npm install
+REACT_APP_BACKEND_URL=127.0.0.1:8080 npm run build
+npm install -g serve
+EOF
+
+EXPOSE 5001
+
+CMD ["serve", "-s", "-l", "5001", "build"]

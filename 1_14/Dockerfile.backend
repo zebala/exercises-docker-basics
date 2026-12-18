@@ -1,1 +1,15 @@
-# use here COPY 1_13 .
+FROM golang:1.27.5-alpine
+
+ENV REQUEST_ORIGIN=127.0.0.1
+WORKDIR /usr/src/app
+
+COPY 1_13 .
+
+RUN <<EOF
+go build
+go test ./...
+EOF
+
+EXPOSE 8080
+
+CMD ["./server"]
