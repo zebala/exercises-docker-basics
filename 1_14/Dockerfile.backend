@@ -1,6 +1,6 @@
 FROM golang:1.27.5
 
-ENV REQUEST_ORIGIN=http://localhost
+ENV REQUEST_ORIGIN=http://localhost:5001
 WORKDIR /usr/src/app
 
 COPY 1_13 .

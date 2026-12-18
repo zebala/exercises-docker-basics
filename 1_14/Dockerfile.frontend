@@ -1,6 +1,6 @@
 FROM ubuntu:24.04
 
-ENV REACT_APP_BACKEND_URL=127.0.0.1:8080
+ENV REACT_APP_BACKEND_URL=http://localhost:8080
 
 RUN <<EOF
 apt-get update
